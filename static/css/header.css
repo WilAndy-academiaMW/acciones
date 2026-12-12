@@ -1,0 +1,156 @@
+/* --- VOLVEMOS AL ESTILO BRUTAL ORIGINAL DE TUS BOTONES --- */
+
+/* El botón principal (Estilo original recuperado) */
+.dropdown-trigger {
+    background-color: #1f2937 !important; /* bg-gray-800 */
+    color: #ffffff !important;
+    border: 1px solid transparent;
+    padding: 8px 16px !important; /* px-4 py-2 */
+    border-radius: 0.5rem !important; /* rounded-lg */
+    font-size: 0.75rem !important; /* text-xs */
+    font-weight: 700 !important; /* font-bold */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* gap-2 */
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* Efecto hover original */
+.dropdown-trigger:hover {
+    background-color: #374151 !important; /* hover:bg-gray-700 */
+}
+
+/* El toque azul para el botón de DIBUJO que tenías */
+.btn-draw {
+    color: #60a5fa !important; /* text-blue-400 */
+    border: 1px solid rgba(59, 130, 246, 0.3) !important; /* border-blue-500/30 */
+}
+
+/* El toque rojo para el botón de LIMPIAR original */
+.btn-clean {
+    background-color: rgba(153, 27, 27, 0.8) !important; /* bg-red-800/80 */
+    color: #ffffff !important;
+}
+.btn-clean:hover {
+    background-color: #dc2626 !important; /* hover:bg-red-700 */
+}
+
+/* Flechita original discreta */
+.arrow {
+    opacity: 0.5; /* opacity-50 */
+    font-size: 0.6rem;
+    margin-left: 2px;
+}
+
+
+/* --- MANTENEMOS ESTRICTAMENTE LOS FIX DE POSICIONAMIENTO (Para que no se rompa) --- */
+
+.app-header {
+    height: 65px;
+    background-color: #0b0e11;
+    border-bottom: 1px solid #232833;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    gap: 15px;
+    position: relative;
+    overflow: visible !important; 
+    z-index: 9999999999 !important;
+}
+
+.toolbar-dropdowns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-grow: 1;
+    justify-content: center;
+    padding: 0 10px;
+    overflow: visible !important; 
+}
+
+.dropdown {
+    position: relative;
+    flex-shrink: 0;
+    overflow: visible !important;
+}
+
+/* Menú flotante corregido (Estilo caja oscura original) */
+.dropdown-content {
+    display: none; /* <-- SIN !important */
+    position: absolute !important;
+    top: calc(100% + 6px) !important; 
+    left: 0 !important;
+    background-color: #1f2937 !important;
+    border: 1px solid #374151 !important;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7) !important;
+    padding: 4px 0;
+    min-width: 200px;
+    z-index: 99999999999 !important; 
+}
+
+/* Ítems del menú */
+.dropdown-item {
+    padding: 10px 16px;
+    font-size: 0.75rem;
+    color: #d1d5db;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.dropdown-item:hover {
+    background-color: #374151 !important; /* hover gris oscuro */
+    color: #ffffff !important;
+}
+.dropdown-divider {
+    border: 0;
+    height: 1px;
+    background-color: #374151;
+    margin: 4px 0;
+}
+.item-danger { color: #f87171 !important; } /* Rojo suave para borrar todo */
+.item-danger:hover { background-color: rgba(239, 68, 68, 0.1) !important; }
+
+
+/* --- RECUPERANDO EL ESTILO PREMIUM DE LAS TEMPORALIDADES --- */
+
+.tf-container {
+    display: flex;
+    background-color: #1f2937 !important; /* Mismo gris bg-gray-800 de tus otros botones */
+    padding: 4px !important;              /* Espaciado interno tipo píldora */
+    border-radius: 0.5rem !important;     /* rounded-lg */
+    border: 1px solid #374151 !important; /* Borde sutil para darle relieve */
+    gap: 2px;
+    flex-shrink: 0;
+    margin-left: auto;                    /* Lo empuja a la derecha pero con margen */
+}
+
+/* Los botones individuales de tiempo */
+.tf-btn {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    padding: 6px 12px !important;
+    border-radius: 6px !important;
+    font-size: 0.7rem !important;         /* text-xs */
+    font-weight: 700 !important;          /* font-bold */
+    color: #9ca3af !important;            /* Gris apagado para los no activos (text-gray-400) */
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+/* Efecto hover cuando pasas el mouse por encima de un tiempo */
+.tf-btn:hover {
+    color: #ffffff !important;
+    background-color: #374151 !important; /* hover:bg-gray-700 */
+}
+
+/* ESTADO ACTIVO: El botón del tiempo seleccionado (ej. el 1D) */
+.tf-btn.active-tf {
+    color: #ffffff !important;
+    background-color: #4b69ff !important; /* Azul eléctrico Pro (puedes cambiarlo por el de tu marca) */
+    box-shadow: 0 0 10px rgba(75, 105, 255, 0.4) !important; /* Brillo sutil de pantalla */
+}

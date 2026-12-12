@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolsa de valores</title>
+ 
+   
+    <!-- Si tienes un PNG o ICO en tu carpeta static -->
+    <link rel="icon" type="image/png" href="../static/img/logo.png">
+    <!-- Opcional: soporte para iPhone/iPad -->
+    <link rel="apple-touch-icon" href="../static/img/logo.png">
+
+    
+    <link rel="stylesheet" href="../static/css/index.css">
+    <link rel="stylesheet" href="../static/css/header.css">
+    <link rel="stylesheet" href="../static/css/paneles.css">
+    <link rel="stylesheet" href="../static/css/grafica.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+    
+    
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <img src="../static/img/logo.png" alt="Logo">
+                <span class="logo-text">Trading Venezuela</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Grafica</a>
+                <a href="index2.html">Acciones</a>
+            </div>
+        </div>
+    </nav>
+
+<!--header-->
+<header class="app-header">
+    <!-- Lado Izquierdo: Branding de la App -->
+    <div class="brand-title">
+        THE PRINCE
+    </div>
+
+    <!-- Centro: El nuevo menú de herramientas analíticas (Dropdowns) -->
+    <div class="toolbar-dropdowns no-scrollbar">
+
+        <div class="dropdown">
+            <button type="button" class="dropdown-trigger btn-smc">
+                <span>⚡</span> SMC <small class="arrow">▼</small>
+            </button>
+            <div class="dropdown-content">
+                <div onclick="toggleEstructura()" class="dropdown-item"><span>📉</span> BOS / CHoCH</div>
+                <div onclick="toggleFVG()" class="dropdown-item"><span>⚡</span> FVG</div>
+                <div onclick="toggleOrdenblock()" class="dropdown-item"><span>📥</span> S&D ZONES</div>
+                <div onclick="toggleLiquidez()" class="dropdown-item"><span>🎯</span> Liquidez</div>
+            </div>
+        </div>
+
+        <div class="dropdown">
+    <button type="button" class="dropdown-trigger btn-smc">
+        <span>⚡</span> zonas piso/techo <small class="arrow">▼</small>
+    </button>
+    <div class="dropdown-content">
+        <div onclick="toggleZonasPivotes()" class="dropdown-item">
+            <span>🎯</span> pivotes explosivos
+        </div>
+        <div onclick="toggleZonasPivotes10()" class="dropdown-item">
+            <span>🎯</span> pivotes explosivos (10%)
+        </div>
+    </div>
+</div>
+
+       <div class="dropdown">
+    <button type="button" class="dropdown-trigger btn-vol">
+        <span>📊</span> VOLUMEN <small class="arrow">▼</small>
+    </button>
+
+    <!-- 👇 El contenido debe ir DENTRO del dropdown -->
+    <div class="dropdown-content">
+        <div onclick="window.toggleVolumen()" class="dropdown-item">
+            <span>📊</span> Volumen
+        </div>
+
+        <div id="btn-vpvr" onclick="window.toggleVPVR()" class="dropdown-item">
+            <span>📊</span> VPVR
+        </div>
+
+        <div onclick="window.toggleDeltaHist()" class="dropdown-item">
+            <span>📊</span> Delta Histograma
+        </div>
+    </div>
+</div>
+
+        <div class="dropdown">
+            <button type="button" class="dropdown-trigger btn-osc">
+                <span>🌊</span> OSCILADORES <small class="arrow">▼</small>
+            </button>
+            <div class="dropdown-content">
+                <div onclick="toggleRSI()" class="dropdown-item"><span>🟣</span> RSI</div>
+                <div onclick="toggleMCDE()" class="dropdown-item"><span>📊</span> MACD</div>
+                <div onclick="toggleBB()" class="dropdown-item"><span>🔵</span> Bollinger</div>
+                <div onclick="toggleEMA()" class="dropdown-item"><span>📈</span> Medias Móviles</div>
+                <div onclick="toggleADX()" class="dropdown-item"><span>📡</span> ADX</div>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button type="button" class="dropdown-trigger btn-draw">
+                <span>🛠️</span> DIBUJO <small class="arrow">▼</small>
+            </button>
+            <div class="dropdown-content">
+                <div onclick="window.activarModoLinea()" class="dropdown-item"><span>📐</span> Línea de Tendencia</div>
+                <div onclick="window.activarModoHorizontal()" class="dropdown-item"><span>➖</span> Línea Horizontal</div>
+                <div onclick="window.activarModoRectangulo()" class="dropdown-item"><span>🟦</span> Rectángulo</div>
+                <div onclick="toggleFiboTool()" class="dropdown-item"><span>📉</span> Fibonacci</div>
+                <div onclick="toggleReglaTool()" class="dropdown-item"><span>📏</span> Regla</div>
+                <div onclick="window.activarModoRiesgo()" class="dropdown-item"><span>🎯</span> Posición Largo/Corto (RR)</div>
+                <div onclick="window.activarModoElliot()" class="dropdown-item"><span>🌊</span> Ondas de Elliot %</div>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button type="button" class="dropdown-trigger btn-clean">
+                <span>🗑️</span> LIMPIAR <small class="arrow">▼</small>
+            </button>
+            <div class="dropdown-content">
+                <div onclick="limpiarLineas()" class="dropdown-item"><span>📏</span> Líneas</div>
+                <div onclick="limpiarCuadrados()" class="dropdown-item"><span>🟦</span> Cuadrados</div>
+                <div onclick="limpiarFibo()" class="dropdown-item"><span>📉</span> Fibonacci</div>
+                <div onclick="limpiarRegla()" class="dropdown-item"><span>📐</span> Regla</div>
+                <div onclick="limpiarTodo()" class="dropdown-item item-danger"><span>🔥</span> Borrar Todo</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lado Derecho: Selectores de Timeframes -->
+    <div class="tf-container">
+        <button onclick="cambiarTF('5m', this)" class="tf-btn">5M</button>
+        <button onclick="cambiarTF('15m', this)" class="tf-btn">15M</button>
+        <button onclick="cambiarTF('30m', this)" class="tf-btn">30M</button>
+        <button onclick="cambiarTF('1h', this)" class="tf-btn">1H</button>
+        <button onclick="cambiarTF('2h', this)" class="tf-btn">2H</button>
+        <button onclick="cambiarTF('4h', this)" class="tf-btn">4H</button>
+        <button onclick="cambiarTF('1d', this)" class="tf-btn">1D</button>
+        <button onclick="cambiarTF('1w', this)" class="tf-btn">1W</button>
+        <button onclick="cambiarTF('1M', this)" class="tf-btn">1M</button>
+    </div>
+</header>
+
+<!--main-->
+<div class="dashboard">
+   
+  <!--panel de acciones--> 
+  <div class="panel watchlist" id="watchlist">
+    <div class="resizer-watchlist" id="drag-watchlist"></div>
+    <div class="panel-header">Acciones (Futuros)</div>
+
+    <div class="asset-row clickable" onclick="cambiarMoneda('AAPLB/USDT')" data-symbol="AAPLB/USDT">
+        <span>AAPL/USDT</span>
+        <span id="price-AAPL" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('TSLAB/USDT')" data-symbol="TSLAB/USDT">
+        <span>TSLAB/USDT</span>
+        <span id="price-TSLAB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('NVDAB/USDT')" data-symbol="NVDAB/USDT">
+        <span>NVDAB/USDT</span>
+        <span id="price-NVDAB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('MSFTB/USDT')" data-symbol="MSFTB/USDT">
+        <span>MSFTB/USDT</span>
+        <span id="price-MSFTB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('AMZNB/USDT')" data-symbol="AMZNB/USDT">
+        <span>AMZNB/USDT</span>
+        <span id="price-AMZNB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('GOOGLB/USDT')" data-symbol="GOOGLB/USDT">
+        <span>GOOGLB/USDT</span>
+        <span id="price-GOOGLB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('METAB/USDT')" data-symbol="METAB/USDT">
+        <span>METAB/USDT</span>
+        <span id="price-METAB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('NFLXB/USDT')" data-symbol="NFLXB/USDT">
+        <span>NFLXB/USDT</span>
+        <span id="price-NFLXB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('COINB/USDT')" data-symbol="COINB/USDT">
+        <span>COINB/USDT</span>
+        <span id="price-COINB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('AMDB/USDT')" data-symbol="AMDB/USDT">
+        <span>AMDB/USDT</span>
+        <span id="price-AMDB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('samsungusdt:/usdt')" data-symbol="samsungusdt:/usdt">
+        <span>SAMSUNG/USDT</span>
+        <span id="price-SAMSUNG" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('hk0992usdt:usdt')" data-symbol="hk0992usdt:usdt">
+        <span>LENOVO/USDT</span>
+        <span id="price-lenovo" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('adbeusdt:usdt')" data-symbol="adbeusdt:usdt">
+        <span>ADOBE/USDT</span>
+        <span id="price-ADOBE" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('IBMB/USDT')" data-symbol="IBMB/USDT">
+        <span>IBM/USDT</span>
+        <span id="price-IBMB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('DELLB/USDT')" data-symbol="DELLB/USDT">
+        <span>DELL/USDT</span>
+        <span id="price-DELLB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('ORCLB/USDT')" data-symbol="ORCLB/USDT">
+        <span>ORACLE/USDT</span>
+        <span id="price-ORCLB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('sonyusdt:usdt')" data-symbol="sonyusdt:usdt">
+        <span>SONY/USDT</span>
+        <span id="price-SONYB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('SPYB/USDT')" data-symbol="SPYB/USDT">
+        <span>SPYB/USDT</span>
+        <span id="price-SPYB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('QQQB/USDT')" data-symbol="QQQB/USDT">
+        <span>QQQB/USDT</span>
+        <span id="price-QQQB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('PYPLB/USDT')" data-symbol="PYPLB/USDT">
+        <span>PAYPALUSDT</span>
+        <span id="price-PYPLB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('HOODB/USDT')" data-symbol="HOODB/USDT">
+        <span>ROBINHOODUSDT</span>
+        <span id="price-HOODB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('jpmusdt:/USDT')" data-symbol="jpmusdt:/USDT">
+        <span>JPMORGAN</span>
+        <span id="price-JPMORGAN" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('intcb:/USDT')" data-symbol="intcb:/USDT">
+        <span>INTEL</span>
+        <span id="price-INTC" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('wmtusdt:/USDT')" data-symbol="wmtusdt:/USDT">
+        <span>WALMARUSDT</span>
+        <span id="price-WMTB" class="price-val">--</span>
+    </div>
+    <div class="asset-row clickable" onclick="cambiarMoneda('disusdt:/USDT')" data-symbol="disusdt:/USDT">
+        <span>DISNEYUSDT</span>
+        <span id="price-DIS" class="price-val">--</span>
+    </div>
+</div>
+
+  <!-- Contenedor de la Gráfica fuera del watchlist -->
+  <div class="chart-container" style="position: relative;">
+    <div id="chart" style="width: 100%; height: 100%;"></div>
+  </div>
+
+</div>
+
+<!------------------------------------------- javascript -------------------------------------------------->
+<script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+ <script src="../static/js/nav.js"></script>
+ 
+ <!--herramientas de dibujo -->
+<script src="../static/js/tool/regla.js"></script>
+<script src="../static/js/tool/lineas.js"></script>
+<script src="../static/js/tool/rectangulo.js"></script>
+<script src="../static/js/tool/linea_horizontal.js"></script>
+<script src="../static/js/tool/fibonacci.js"></script>
+<script src="../static/js/tool/risk.js"></script>
+<script src="../static/js/tool/elliot.js"></script>
+
+
+<script src="../static/js/index.js"></script>
+<script src="../static/js/smc/fvg.js"></script>
+<script src="../static/js/smc/liquidez.js"></script>
+<script src="../static/js/pivotes/zonas_pivotes.js"></script>
+<script src="../static/js/pivotes/pivote_10.js"></script>
+<script src="../static/js/smc/estructura.js"></script> 
+
+<!-- 
+
+<script src="../static/js/smc/ordenblock.js"></script>
+
+
+
+-->
+
+<script src="../static/js/volumen/VPVR.js"></script>
+<script src="../static/js/volumen/volumen.js"></script>
+<script src="../static/js/volumen/volumen_delta.js"></script>
+
+
+<script src="../static/js/indicadores/adx.js"></script>
+<script src="../static/js/indicadores/macd.js"></script>
+<script src="../static/js/indicadores/rsi.js"></script>
+<script src="../static/js/indicadores/sma.js"></script>
+<script src="../static/js/indicadores/bolliger.js"></script> 
+
+</body>
+</html>
