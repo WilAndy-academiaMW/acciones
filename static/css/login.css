@@ -1,0 +1,73 @@
+
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .auth-menu-wrap {
+        position: relative;
+    }
+
+    .btn-auth-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: rgba(15, 23, 42, 0.85);
+        color: var(--text-main);
+        cursor: pointer;
+        transition: all 0.16s ease;
+    }
+
+    .btn-auth-icon:hover,
+    .btn-auth-icon[aria-expanded="true"] {
+        color: #ffffff;
+        border-color: rgba(56, 189, 248, 0.45);
+        background: rgba(56, 189, 248, 0.14);
+    }
+
+    .auth-dropdown {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        min-width: 175px;
+        background: #0c1322;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 10px;
+        padding: 6px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
+        z-index: 50;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .auth-dropdown.abierto {
+        display: flex;
+    }
+
+    .auth-dropdown a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text-main);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 8px 10px;
+        border-radius: 7px;
+        transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .auth-dropdown a:hover {
+        background: rgba(56, 189, 248, 0.14);
+        color: #7dd3fc;
+    }
+
+
+
+
